@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { authenticate, methodNotAllowed, parseBody, sendJson } from '../_lib/server';
-import { classifySasPayStatus } from './status-parser';
-import { verifySasPayTransaction } from './transaction-parser';
+import { authenticate, methodNotAllowed, parseBody, sendJson } from '../../server/api/shared';
+import { classifySasPayStatus } from '../../server/api/payments/status-parser';
+import { verifySasPayTransaction } from '../../server/api/payments/transaction-parser';
 
 const inputSchema = z.object({ sessionId: z.string().uuid() }).strict();
 const API_BASE = 'https://api.saspay.me/api/v1';

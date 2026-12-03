@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { verifySasPayTransaction } from '../api/payments/transaction-parser';
+import { verifySasPayTransaction } from '../server/api/payments/transaction-parser';
 
 const paymentId = 'a1111111-1111-4111-8111-111111111111';
 const transactionId = 'b2222222-2222-4222-8222-222222222222';

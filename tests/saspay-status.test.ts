@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifySasPayStatus } from '../api/payments/status-parser';
+import { classifySasPayStatus } from '../server/api/payments/status-parser';
 
 const session = 'c9a17e2c-4b1a-4f0e-9c3d-2a1b3c4d5e6f';
 

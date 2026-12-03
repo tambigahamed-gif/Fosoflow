@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { intelligenceRequestSchema, TASKS } from '../api/intelligence/contracts';
-import { isPublicIpAddress, readProviderConfiguration, resolvePublicEndpoint } from '../api/intelligence/provider';
-import { sanitizeBusinessText } from '../api/intelligence/sanitize';
+import { intelligenceRequestSchema, TASKS } from '../server/api/intelligence/contracts';
+import { isPublicIpAddress, readProviderConfiguration, resolvePublicEndpoint } from '../server/api/intelligence/provider';
+import { sanitizeBusinessText } from '../server/api/intelligence/sanitize';
 
 describe('contrats FasoFlow Intelligence', () => {
   it('énumère les huit tâches disponibles', () => {

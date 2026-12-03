@@ -4,7 +4,7 @@ import {
   deriveContactRateHashes,
   getClientIp,
   interpretRateLimitResult,
-} from '../api/contact-security';
+} from '../server/api/contact-security';
 
 const validContact = {
   name: 'Awa Traoré',

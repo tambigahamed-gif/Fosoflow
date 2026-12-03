@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { authenticate, methodNotAllowed, parseBody, sendJson } from '../_lib/server';
-import { intelligenceRequestSchema, type IntelligenceRequest, type IntelligenceTask } from './contracts';
-import { createIntelligenceProvider, readProviderConfiguration, type IntelligenceProvider } from './provider';
-import { sanitizeBusinessText } from './sanitize';
+import { authenticate, methodNotAllowed, parseBody, sendJson } from '../../server/api/shared';
+import { intelligenceRequestSchema, type IntelligenceRequest, type IntelligenceTask } from '../../server/api/intelligence/contracts';
+import { createIntelligenceProvider, readProviderConfiguration, type IntelligenceProvider } from '../../server/api/intelligence/provider';
+import { sanitizeBusinessText } from '../../server/api/intelligence/sanitize';
 import { checkMerchantBusinessAccess } from '../../src/features/business/access';
 
 const PRODUCT_LIMIT = 100;

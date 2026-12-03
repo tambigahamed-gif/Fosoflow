@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { authenticate, methodNotAllowed, parseBody, sendJson } from '../_lib/server';
+import { authenticate, methodNotAllowed, parseBody, sendJson } from '../../server/api/shared';
 import { PLANS } from '../../src/features/subscriptions/plans';
 
 const inputSchema = z.object({ planId: z.string().min(3).max(80) }).strict();

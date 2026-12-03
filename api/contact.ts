@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { methodNotAllowed, sendJson } from './_lib/server';
+import { methodNotAllowed, sendJson } from '../server/api/shared';
 import {
   CONTACT_RATE_LIMIT,
   contactInputSchema,
   deriveContactRateHashes,
   getClientIp,
   interpretRateLimitResult,
-} from './contact-security';
+} from '../server/api/contact-security';
 
 const MAX_BODY_BYTES = 12_000;
 const RPC_NAME = 'consume_contact_rate_limit';

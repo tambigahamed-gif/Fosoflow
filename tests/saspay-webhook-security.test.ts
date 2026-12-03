@@ -5,7 +5,7 @@ import {
   parseSasPayXofAmount,
   sanitizeSasPayEvent,
   verifySasPayWebhookSignature,
-} from '../api/payments/webhook-security';
+} from '../server/api/payments/webhook-security';
 
 const secret = 'local-test-only-secret';
 const timestamp = '1793313600';

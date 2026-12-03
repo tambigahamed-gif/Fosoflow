@@ -1,13 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { methodNotAllowed, sendJson } from '../_lib/server';
+import { methodNotAllowed, sendJson } from '../../server/api/shared';
 import {
   extractFasoFlowPaymentId,
   parseSasPayXofAmount,
   sanitizeSasPayEvent,
   verifySasPayWebhookSignature,
-} from './webhook-security';
+} from '../../server/api/payments/webhook-security';
 
 type AdminClient = import('@supabase/supabase-js').SupabaseClient;
 

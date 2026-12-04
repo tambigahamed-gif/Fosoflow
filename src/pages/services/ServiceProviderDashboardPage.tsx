@@ -5,6 +5,7 @@ import { ChatPanel } from '../../features/messaging/ChatPanel';
 import { useAuth } from '../../app/auth';
 import { EmptyState, SetupNotice } from '../../components/ui/Callout';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
+import { NotificationsPanel } from '../client/DashboardPage';
 import { ProviderProfileForm } from './ProviderProfileForm';
 import { ProviderServicesManager } from './ProviderServicesManager';
 import { ProviderRequestsPanel } from './ProviderRequestsPanel';
@@ -50,6 +51,7 @@ export function ServiceProviderDashboardPage() {
   if (section === 'services') return <ProviderServicesManager />;
   if (section === 'requests') return <ProviderRequestsPanel />;
   if (section === 'messages') return <ChatPanel />;
+  if (section === 'notifications') return <NotificationsPanel />;
   if (section !== 'dashboard') return <section><h2 className="font-display text-2xl font-extrabold">Espace prestataire</h2><div className="mt-5"><EmptyState title="Section indisponible"><Link to="/provider/dashboard" className="font-bold text-faso-forest">Retour au tableau de bord</Link></EmptyState></div></section>;
   return <section><p className="eyebrow">Votre activité de services</p><h2 className="mt-1 font-display text-2xl font-extrabold">Bonjour{profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-faso-muted">Présentez votre savoir-faire, recevez des demandes de devis et convenez directement avec vos clients. L’inscription prestataire est gratuite ; aucune commission ou réservation n’est gérée par FasoFlow.</p>
     <div className="mt-6 rounded-3xl border border-faso-line bg-white p-5 sm:p-6">

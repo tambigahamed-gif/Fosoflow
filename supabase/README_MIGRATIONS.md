@@ -43,6 +43,10 @@ Ne pas appliquer ces fichiers si le projet est déjà initialisé sans comparer 
 
 Préconditions : 013 suppose les tables `products`, `order_items`, `shops`, `orders`, `profiles`, `deliveries`, `conversations`, `conversation_participants` et `notifications`, ainsi que les signatures de `place_order` et `merchant_update_order_status` issues de la base attendue. 014 suppose `contact_messages` et la politique `contact_public_insert` déclarée par la migration 002. 015 suppose le schéma attendu après 001–014, notamment les tables `profiles`, `products`, `order_items`, `categories`, `conversations` (contrainte `conversations_check`), `conversation_participants`, `messages`, `notifications`, les fonctions `is_admin()`/`is_conversation_participant()` et les tables Business utilisées par `place_order` 013. Vérifier que `service_provider` n’a pas déjà une autre sémantique. Si une précondition diffère, **ne pas exécuter** le fichier avant adaptation et revue.
 
+## Migration 019 — statut initial des avis produits (locale, non appliquée)
+
+`019_enforce_product_review_insert_status.sql` remplace la policy d’insertion client des avis produits afin d’exiger `status = 'published'`, conformément au statut par défaut et au parcours actuel d’avis après commande livrée. Elle conserve les vérifications client/commande livrée/boutique de la migration 016, ne modifie aucune ligne et ne crée ni ne supprime de table. La migration doit être appliquée seulement après confirmation de l’état distant et autorisation explicite; aucune application distante n’a été effectuée ici.
+
 ## Vérifications après application autorisée
 
 Exécuter seulement après succès d’une migration et dans l’environnement expressément visé. Ces requêtes vérifient des métadonnées/catalogues sans lire de profils ou de paiements privés :
